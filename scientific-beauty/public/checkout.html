@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - AuraGlow Lab Science</title>
+  <meta name="description" content="Securely complete your clinical beauty order. Choose Card, UPI, or Net Banking options.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div>
+          AuraGlow
+          <span class="logo-sub">Lab Science</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="admin.html">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="cart-toggle-btn" class="nav-icon" aria-label="Shopping Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Checkout Section -->
+  <section style="margin-top: 5rem;" id="checkout-main-section">
+    <div class="container">
+      <div class="checkout-layout">
+        <!-- Billing/Shipping details Form -->
+        <div>
+          <form id="checkout-billing-form">
+            <div class="checkout-section-box">
+              <h3>Billing & Delivery Address</h3>
+              <div class="checkout-form">
+                <div class="form-group full-width">
+                  <label for="bill-name">Recipient Name</label>
+                  <input type="text" id="bill-name" class="form-input" placeholder="Dr. Jane Doe" required>
+                </div>
+                <div class="form-group">
+                  <label for="bill-email">Email Address</label>
+                  <input type="email" id="bill-email" class="form-input" placeholder="jane.doe@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label for="bill-phone">Mobile Phone (WhatsApp)</label>
+                  <input type="tel" id="bill-phone" class="form-input" placeholder="9876543210" required>
+                </div>
+                <div class="form-group full-width">
+                  <label for="bill-address">Delivery Address</label>
+                  <input type="text" id="bill-address" class="form-input" placeholder="Flat No. / Street / Area" required>
+                </div>
+                <div class="form-group">
+                  <label for="bill-city">City</label>
+                  <input type="text" id="bill-city" class="form-input" placeholder="Mumbai" required>
+                </div>
+                <div class="form-group">
+                  <label for="bill-state">State / Province</label>
+                  <input type="text" id="bill-state" class="form-input" placeholder="Maharashtra" required>
+                </div>
+                <div class="form-group">
+                  <label for="bill-zip">ZIP / Postal Code</label>
+                  <input type="text" id="bill-zip" class="form-input" placeholder="400001" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment gateway selection -->
+            <div class="checkout-section-box">
+              <h3>Secure Payment Gateways</h3>
+              <p style="font-size: 0.85rem; color: var(--color-text-muted);">Choose a payment gateway below. Every payment option is processed securely via simulated bank sandboxes.</p>
+              
+              <div class="payment-methods-grid">
+                <div class="payment-option-card selected" data-method="Razorpay">
+                  <span style="font-size: 1.5rem;">💳</span>
+                  <span>Razorpay</span>
+                </div>
+                <div class="payment-option-card" data-method="UPI">
+                  <span style="font-size: 1.5rem;">📱</span>
+                  <span>UPI / PhonePe</span>
+                </div>
+                <div class="payment-option-card" data-method="COD">
+                  <span style="font-size: 1.5rem;">📦</span>
+                  <span>Pay on Delivery</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-primary" style="width: 100%; padding: 1.2rem; font-size: 1rem;">
+              Process Order & Generate Invoice
+            </button>
+          </form>
+        </div>
+
+        <!-- Sidebar Summary -->
+        <aside>
+          <div class="order-summary-sidebar">
+            <h3>Order Review</h3>
+            <div id="checkout-items-list" class="summary-items-list">
+              <!-- populated dynamically -->
+            </div>
+            
+            <div class="summary-totals-list">
+              <div class="summary-total-row">
+                <span>Subtotal</span>
+                <span id="checkout-subtotal">₹0</span>
+              </div>
+              <div class="summary-total-row" id="checkout-discount-row" style="display: none;">
+                <span>Coupon Discount</span>
+                <span id="checkout-discount" style="color: var(--color-success); font-weight: 600;">-₹0</span>
+              </div>
+              <div class="summary-total-row">
+                <span>Clinical Delivery</span>
+                <span id="checkout-shipping">₹0</span>
+              </div>
+              <div class="summary-total-row grand-total">
+                <span>Grand Total:</span>
+                <span id="checkout-total">₹0</span>
+              </div>
+            </div>
+
+            <!-- Coupon application -->
+            <div class="sidebar-widget" style="margin-bottom: 0;">
+              <h4 style="font-size: 0.85rem; margin-bottom: 0.75rem;">Apply Promotion Code</h4>
+              <div class="coupon-section">
+                <input type="text" id="coupon-input" class="form-input coupon-input" placeholder="e.g. SCIENCE10" style="padding: 0.5rem 0.75rem; font-size: 0.85rem;">
+                <button type="button" id="coupon-apply-btn" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.8rem;">Apply</button>
+              </div>
+              <p id="coupon-message" style="font-size: 0.8rem; margin-top: 0.5rem; font-weight: 500;"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide Out Mini Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Shopping Bag</h3>
+      <button class="cart-drawer-close" id="cart-drawer-close-btn">&times;</button>
+    </div>
+    <div class="cart-drawer-items">
+      <!-- Items populated by JavaScript -->
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>Cart Subtotal</span>
+        <span class="cart-summary-total">₹0</span>
+      </div>
+      <div class="cart-drawer-actions">
+        <a href="checkout.html" class="btn btn-primary btn-gold">Checkout Now</a>
+        <button class="btn btn-secondary" onclick="Cart.closeDrawer()">Keep Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Secure Payment Processing Animation Overlay -->
+  <div class="payment-processing-overlay" id="payment-overlay">
+    <div class="processing-box">
+      <div class="spinner"></div>
+      <h3 id="payment-overlay-text">Connecting to Secure Payment Gateway...</h3>
+      <p style="color: #CDCAC6; font-size: 0.95rem;">Please do not close this window or refresh your browser.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4 style="color:#ffffff">AuraGlow Lab</h4>
+        <p>Advanced scientific skincare engineered in clinical laboratories. We merge molecular science with luxury beauty to restore cellular glow.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">Fb</a>
+          <a href="#" class="social-link">Ig</a>
+          <a href="#" class="social-link">Tw</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Skincare Ranges</h4>
+        <ul>
+          <li><a href="catalog.html">Face Serums</a></li>
+          <li><a href="catalog.html">Skin Creams</a></li>
+          <li><a href="catalog.html">Sun Protection</a></li>
+          <li><a href="catalog.html">Herbal Clinicals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Trust & Info</h4>
+        <ul>
+          <li><a href="about.html">About Our Lab</a></li>
+          <li><a href="#">Clinical Trials</a></li>
+          <li><a href="#">Ingredients Database</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clinical Support</h4>
+        <p>Have questions about your skincare routine? Speak to our laboratory advisors via WhatsApp.</p>
+        <a href="https://wa.me/919999999999" target="_blank" class="btn btn-outline-gold" style="border-color:#C5A059; color:#C5A059; width: 100%; display: flex; gap: 0.5rem; justify-content: center;">
+          WhatsApp Integration
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AuraGlow Lab Science Ltd. All rights reserved.</p>
+      <p>Designed with premium aesthetics for scientific skincare.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

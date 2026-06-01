@@ -1,0 +1,16 @@
+{
+  "name": "scientific-beauty",
+  "version": "1.0.0",
+  "description": "Premium Scientific Beauty Products E-Commerce website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  },
+  "author": "Antigravity",
+  "license": "ISC"
+}

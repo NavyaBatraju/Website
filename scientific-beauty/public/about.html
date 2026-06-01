@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - AuraGlow Lab Science</title>
+  <meta name="description" content="Read about AuraGlow Lab's research standards, certification achievements, and clinical beauty standards.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div>
+          AuraGlow
+          <span class="logo-sub">Lab Science</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="about.html" class="active">About Us</a></li>
+          <li><a href="admin.html">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="cart-toggle-btn" class="nav-icon" aria-label="Shopping Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Hero Banner -->
+  <div class="about-hero">
+    <div class="container">
+      <h1>The Science Behind Your Glow</h1>
+      <p style="max-width: 600px; margin: 0 auto; color: #E5E1DB; font-size: 1.1rem; letter-spacing: 0.05em;">Fusing molecular clinical research with luxury beauty aesthetics.</p>
+    </div>
+  </div>
+
+  <!-- Corporate Mission & Vision -->
+  <section>
+    <div class="container about-content-grid">
+      <div class="about-detail">
+        <span class="section-subtitle">Our Scientific Mission</span>
+        <h3>Engineering Skin Longevity</h3>
+        <p>AuraGlow Lab was founded by clinical biologists and cosmetic dermatologists frustrated by the lack of purity and clarity in commercial beauty products. Our mission is to strip away the marketing fluff and provide clean, high-performance skincare backed by hard biological data.</p>
+        <p>We believe that luxury shouldn't be defined by synthetic scents or heavy packaging, but by the potency of the formulas, molecular stability, and dermatological integrity of every drop.</p>
+        <p>All AuraGlow formulas are pH-buffered, tested on synthetic skin cells, and certified hypoallergenic.</p>
+      </div>
+      <div class="about-image">
+        <img src="assets/images/skin_care.png" alt="Clinical product research at AuraGlow Lab">
+      </div>
+    </div>
+  </section>
+
+  <!-- Scientific Quality Standards & Certifications -->
+  <section style="background-color: var(--color-surface); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 4rem;">
+        <span class="section-subtitle">Dermatological Integrity</span>
+        <h2 class="section-title">Certifications & Standards</h2>
+        <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">Our formulations adhere to the highest global pharmaceutical and laboratory safety policies.</p>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-card" style="background-color: #FFFFFF;">
+          <div style="font-size: 2.2rem; color: var(--color-gold); margin-bottom: 1.5rem;">🥇</div>
+          <h3>ISO 22716 Certified</h3>
+          <p>Manufactured in state-of-the-art sterile facilities complying fully with international Good Manufacturing Practices (GMP) for cosmetic compounds.</p>
+        </div>
+        <div class="intro-card" style="background-color: #FFFFFF;">
+          <div style="font-size: 2.2rem; color: var(--color-gold); margin-bottom: 1.5rem;">🌱</div>
+          <h3>100% Cruelty-Free</h3>
+          <p>We never test any of our active ingredients or finished formulations on animals. Our safety profiles are validated via advanced cellular model testing.</p>
+        </div>
+        <div class="intro-card" style="background-color: #FFFFFF;">
+          <div style="font-size: 2.2rem; color: var(--color-gold); margin-bottom: 1.5rem;">🧪</div>
+          <h3>Chiral Formulations</h3>
+          <p>Our ingredients are purified to include only the active, biologically beneficial isomers, avoiding useless fillers and preventing skin allergies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide Out Mini Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Shopping Bag</h3>
+      <button class="cart-drawer-close" id="cart-drawer-close-btn">&times;</button>
+    </div>
+    <div class="cart-drawer-items">
+      <!-- Items populated by JavaScript -->
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>Cart Subtotal</span>+
+        <span class="cart-summary-total">₹0</span>
+      </div>
+      <div class="cart-drawer-actions">
+        <a href="checkout.html" class="btn btn-primary btn-gold">Checkout Now</a>
+        <button class="btn btn-secondary" onclick="Cart.closeDrawer()">Keep Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4 style="color:#ffffff">AuraGlow Lab</h4>
+        <p>Advanced scientific skincare engineered in clinical laboratories. We merge molecular science with luxury beauty to restore cellular glow.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">Fb</a>
+          <a href="#" class="social-link">Ig</a>
+          <a href="#" class="social-link">Tw</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Skincare Ranges</h4>
+        <ul>
+          <li><a href="catalog.html">Face Serums</a></li>
+          <li><a href="catalog.html">Skin Creams</a></li>
+          <li><a href="catalog.html">Sun Protection</a></li>
+          <li><a href="catalog.html">Herbal Clinicals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Trust & Info</h4>
+        <ul>
+          <li><a href="about.html">About Our Lab</a></li>
+          <li><a href="#">Clinical Trials</a></li>
+          <li><a href="#">Ingredients Database</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clinical Support</h4>
+        <p>Have questions about your skincare routine? Speak to our laboratory advisors via WhatsApp.</p>
+        <a href="https://wa.me/919999999999" target="_blank" class="btn btn-outline-gold" style="border-color:#C5A059; color:#C5A059; width: 100%; display: flex; gap: 0.5rem; justify-content: center;">
+          WhatsApp Integration
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AuraGlow Lab Science Ltd. All rights reserved.</p>
+      <p>Designed with premium aesthetics for scientific skincare.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

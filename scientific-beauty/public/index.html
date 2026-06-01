@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraGlow Lab - Premium Scientific Beauty & Skincare</title>
+  <meta name="description" content="Discover AuraGlow Lab's premium, clinically-proven scientific beauty products. Engineered with high-purity active ingredients for luxury results.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div>
+          AuraGlow
+          <span class="logo-sub">Lab Science</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="admin.html">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="cart-toggle-btn" class="nav-icon" aria-label="Shopping Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-tag">Clinical Formulation & Luxury</span>
+        <h1 class="hero-title">Where Advanced Science Meets Sublime Beauty</h1>
+        <p class="hero-desc">Experience dermatologist-approved, laboratory-tested skincare. Engineered with concentrated active ingredients to restore, refine, and rejuvenate your skin barrier.</p>
+        <div class="hero-actions">
+          <a href="catalog.html" class="btn btn-primary">Shop Clinical Range</a>
+          <a href="#ai-scanner" class="btn btn-secondary">Analyze Your Skin</a>
+        </div>
+      </div>
+      <div class="hero-image-container">
+        <div class="hero-circle"></div>
+        <img src="assets/images/face_serum.png" alt="AuraGlow Premium Niacinamide Serum" class="hero-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Brand Pillars -->
+  <section>
+    <div class="container">
+      <div class="text-center">
+        <span class="section-subtitle">Our Scientific Standards</span>
+        <h2 class="section-title">The Pillars of Clinical Beauty</h2>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-card">
+          <div class="intro-icon">🔬</div>
+          <h3>Clinically Verified</h3>
+          <p>Every active formula is rigorously tested in independent clinical laboratories to ensure proven efficacy and measurable results on human skin barriers.</p>
+        </div>
+        <div class="intro-card">
+          <div class="intro-icon">🧬</div>
+          <h3>High-Purity Bio-Actives</h3>
+          <p>We source premium, high-concentration molecular actives like Niacinamide, Retinol, and Ceramides to target cellular repair directly.</p>
+        </div>
+        <div class="intro-card">
+          <div class="intro-icon">🧪</div>
+          <h3>Chiral Clean Standards</h3>
+          <p>Formulated without Parabens, Sulfates, or Phthalates. Highly stable compounds tailored for maximum absorption with zero synthetic fillers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scientific Formula Highlights -->
+  <section class="science-highlights">
+    <div class="container science-grid">
+      <div>
+        <img src="assets/images/hair_care.png" alt="Microscopic formulation molecules" style="width: 100%; border-radius: 12px; box-shadow: var(--shadow-premium); border: 1px solid var(--color-border);">
+      </div>
+      <div>
+        <span class="section-subtitle">Molecular Technology</span>
+        <h2 class="section-title">Engineered Skincare Solutions</h2>
+        <p style="color: var(--color-text-muted);">Traditional cosmetics sit on the surface. AuraGlow's micro-encapsulated carrier technologies penetrate deep into the dermal matrix to unlock true restoration.</p>
+        <div class="science-list">
+          <div class="science-item">
+            <div class="science-num">01</div>
+            <div class="science-text">
+              <h4>Encapsulation Delivery</h4>
+              <p>Protects unstable molecules like Retinol, ensuring slow release over 8 hours to prevent surface irritation and maximize efficacy.</p>
+            </div>
+          </div>
+          <div class="science-item">
+            <div class="science-num">02</div>
+            <div class="science-text">
+              <h4>Ceramide Moisture Grid</h4>
+              <p>Replicates your skin's natural lipid structure, locking in vital moisture molecules while filtering out environmental pathogens.</p>
+            </div>
+          </div>
+          <div class="science-item">
+            <div class="science-num">03</div>
+            <div class="science-text">
+              <h4>Optimal pH Stability</h4>
+              <p>Formulas are precisely buffered to match your skin’s natural acidic mantle (pH 5.5) to keep the microbiome balanced.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before & After Showcase -->
+  <section>
+    <div class="container">
+      <div class="before-after-container">
+        <div class="ba-info-box">
+          <span class="section-subtitle">Proven Skin Transformation</span>
+          <h3>Visible Rejuvenation Within 14 Days</h3>
+          <p>Clinical trials show significant improvement in skin texture and hydration when using the AuraGlow Ceramide Water Gel & Niacinamide Serum. Drag the slider to compare results directly.</p>
+          <div class="ba-metric-row">
+            <div class="ba-metric">
+              <span class="ba-metric-val">+82%</span>
+              <span class="ba-metric-lbl">Hydration Increase</span>
+            </div>
+            <div class="ba-metric">
+              <span class="ba-metric-val">-35%</span>
+              <span class="ba-metric-lbl">Fine Line Reduction</span>
+            </div>
+            <div class="ba-metric">
+              <span class="ba-metric-val">-48%</span>
+              <span class="ba-metric-lbl">Sebum Reduction</span>
+            </div>
+          </div>
+        </div>
+        <div class="ba-slider-container" id="ba-slider">
+          <div class="ba-image ba-before">
+            <img src="assets/images/skin_care.png" alt="Skin texture before treatment">
+            <span class="ba-label ba-before-label">Before Therapy</span>
+          </div>
+          <div class="ba-image ba-after" id="ba-after-img">
+            <img src="assets/images/face_serum.png" alt="Skin texture after treatment">
+            <span class="ba-label ba-after-label">After 14 Days</span>
+          </div>
+          <div class="ba-slider-handle" id="ba-handle">
+            <div class="ba-handle-button">↔</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section style="background-color: var(--color-surface); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border);">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 4rem;">
+        <span class="section-subtitle">Dermatologist Curated</span>
+        <h2 class="section-title">Featured Formulas</h2>
+        <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">Our most sought-after products engineered for maximum cellular repair.</p>
+      </div>
+      <div id="featured-products" class="product-grid">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+      <div class="text-center" style="margin-top: 4rem;">
+        <a href="catalog.html" class="btn btn-outline-gold">View Entire Clinical Catalog</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive AI Skin Analysis Tool -->
+  <section id="ai-scanner" class="ai-skin-section">
+    <div class="container ai-skin-grid">
+      <div class="ai-analyzer-container">
+        <div class="scanner-line" id="scanner-line"></div>
+        <div class="scanner-overlay" id="scanner-overlay"></div>
+        <div class="skin-scanner">
+          <div class="scanner-video-mock" id="scanner-viewport">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;">AuraGlow Diagnostic Scan</span>
+          </div>
+        </div>
+        <div class="analysis-options" id="analysis-form">
+          <label style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted);">Choose Skin Type Profile:</label>
+          <select id="skin-type-input" class="skin-type-select">
+            <option value="oily">Oily & Acne-Prone Skin</option>
+            <option value="dry">Dry & Dehydrated Skin</option>
+            <option value="sensitive">Sensitive & Redness-Prone Skin</option>
+            <option value="normal">Combination / Normal Skin</option>
+          </select>
+          <button class="btn btn-gold" onclick="runSkinAnalysis()">Initialize Skin Scan</button>
+        </div>
+      </div>
+      <div>
+        <span class="section-subtitle">Smart Skincare</span>
+        <h2 class="section-title">AI Molecular Skin Diagnostics</h2>
+        <p style="color: var(--color-text-muted); margin-bottom: 2rem;">Unsure which clinical serum fits your genetic profile? Select your dominant skin type, trigger our scientific scanning simulation, and receive detailed diagnostic scores alongside tailored product recommendations.</p>
+        
+        <!-- Results panel (dynamically shown after scan) -->
+        <div id="analysis-results" class="analysis-results-box">
+          <h3 id="analysis-title">Skin Analysis Results</h3>
+          <div class="results-metrics">
+            <div class="metric-bar-group">
+              <div class="metric-bar-lbl"><span>Barrier Hydration</span><span id="score-hydration">0%</span></div>
+              <div class="metric-bar-bg"><div class="metric-bar-fill" id="bar-hydration"></div></div>
+            </div>
+            <div class="metric-bar-group">
+              <div class="metric-bar-lbl"><span>Oil & Sebum Control</span><span id="score-oil">0%</span></div>
+              <div class="metric-bar-bg"><div class="metric-bar-fill" id="bar-oil"></div></div>
+            </div>
+            <div class="metric-bar-group">
+              <div class="metric-bar-lbl"><span>Microbiome Clarity</span><span id="score-clarity">0%</span></div>
+              <div class="metric-bar-bg"><div class="metric-bar-fill" id="bar-clarity"></div></div>
+            </div>
+            <div class="metric-bar-group">
+              <div class="metric-bar-lbl"><span>Dermal Elasticity</span><span id="score-firmness">0%</span></div>
+              <div class="metric-bar-bg"><div class="metric-bar-fill" id="bar-firmness"></div></div>
+            </div>
+          </div>
+          <div class="results-summary" id="analysis-text-summary">
+            Diagnostics complete.
+          </div>
+          <div class="ai-recommendations-title">Recommended Clinical Routine:</div>
+          <div class="ai-recom-grid" id="ai-recom-grid">
+            <!-- Recommendations list -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 4rem;">
+        <span class="section-subtitle">Real Results</span>
+        <h2 class="section-title">Endorsed by Clinical Experts</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="quote-icon">“</div>
+          <p class="testimonial-text">The AuraGlow Niacinamide Serum has completely changed how I treat hyperpigmentation in my practice. The formulation stability is superior, leading to faster results with zero barrier irritation.</p>
+          <div class="testimonial-author">
+            <div class="author-img">SK</div>
+            <div class="author-info">
+              <h5>Dr. Sarah Kapoor</h5>
+              <span>Consultant Dermatologist</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon">“</div>
+          <p class="testimonial-text">I was skeptical about the 72-hour hydration claim, but my skin moisture measurements tell the story. The 3-ceramide blend locks in water and protects the skin mantel during harsh seasons.</p>
+          <div class="testimonial-author">
+            <div class="author-img">RM</div>
+            <div class="author-info">
+              <h5>Rohan Mehra</h5>
+              <span>Chemical Biologist</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon">“</div>
+          <p class="testimonial-text">The combination of Kumkumadi with molecular vetiver isolates represents the finest blend of herbals and modern phytochemistry. My skin feels incredibly smooth and luminous.</p>
+          <div class="testimonial-author">
+            <div class="author-img">MS</div>
+            <div class="author-info">
+              <h5>Meera Sen</h5>
+              <span>Skincare Journalist</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide Out Mini Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Shopping Bag</h3>
+      <button class="cart-drawer-close" id="cart-drawer-close-btn">&times;</button>
+    </div>
+    <div class="cart-drawer-items">
+      <!-- Items populated by JavaScript -->
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>Cart Subtotal</span>
+        <span class="cart-summary-total">₹0</span>
+      </div>
+      <div class="cart-drawer-actions">
+        <a href="checkout.html" class="btn btn-primary btn-gold">Checkout Now</a>
+        <button class="btn btn-secondary" onclick="Cart.closeDrawer()">Keep Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal Overlay -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div id="modal-details-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4 style="color:#ffffff">AuraGlow Lab</h4>
+        <p>Advanced scientific skincare engineered in clinical laboratories. We merge molecular science with luxury beauty to restore cellular glow.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">Fb</a>
+          <a href="#" class="social-link">Ig</a>
+          <a href="#" class="social-link">Tw</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Skincare Ranges</h4>
+        <ul>
+          <li><a href="catalog.html">Face Serums</a></li>
+          <li><a href="catalog.html">Skin Creams</a></li>
+          <li><a href="catalog.html">Sun Protection</a></li>
+          <li><a href="catalog.html">Herbal Clinicals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Trust & Info</h4>
+        <ul>
+          <li><a href="about.html">About Our Lab</a></li>
+          <li><a href="#">Clinical Trials</a></li>
+          <li><a href="#">Ingredients Database</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clinical Support</h4>
+        <p>Have questions about your skincare routine? Speak to our laboratory advisors via WhatsApp.</p>
+        <a href="https://wa.me/919999999999" target="_blank" class="btn btn-outline-gold" style="border-color:#C5A059; color:#C5A059; width: 100%; display: flex; gap: 0.5rem; justify-content: center;">
+          WhatsApp Integration
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AuraGlow Lab Science Ltd. All rights reserved.</p>
+      <p>Designed with premium aesthetics for scientific skincare.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/catalog.js"></script>
+  
+  <!-- Inline before & after slider script -->
+  <script>
+    const slider = document.getElementById('ba-slider');
+    const afterImg = document.getElementById('ba-after-img');
+    const handle = document.getElementById('ba-handle');
+    
+    if(slider && afterImg && handle) {
+      let isDragging = false;
+      
+      const setSliderPosition = (x) => {
+        const rect = slider.getBoundingClientRect();
+        let position = ((x - rect.left) / rect.width) * 100;
+        position = Math.max(0, Math.min(100, position)); // constrain 0-100%
+        
+        afterImg.style.width = `${position}%`;
+        handle.style.left = `${position}%`;
+      };
+      
+      handle.addEventListener('mousedown', () => { isDragging = true; });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        setSliderPosition(e.clientX);
+      });
+      
+      // Touch support
+      handle.addEventListener('touchstart', () => { isDragging = true; });
+      window.addEventListener('touchend', () => { isDragging = false; });
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        setSliderPosition(e.touches[0].clientX);
+      });
+    }
+
+    // Dynamic rendering of 4 featured products on Homepage
+    async function loadFeaturedProducts() {
+      try {
+        const products = await API.getProducts();
+        const featuredGrid = document.getElementById('featured-products');
+        if (featuredGrid && products) {
+          // Render first 4 products
+          const featured = products.slice(0, 4);
+          featuredGrid.innerHTML = featured.map(p => `
+            <div class="product-card" onclick="Catalog.openDetail('${p.id}', event)">
+              <span class="product-badge">${p.rating} ★</span>
+              <div class="product-img-wrap">
+                <img src="${p.image}" alt="${p.name}">
+              </div>
+              <div class="product-info">
+                <span class="product-cat">${p.category}</span>
+                <h4 class="product-name">${p.name}</h4>
+                <span class="product-formula">${p.formula}</span>
+                <div class="product-meta">
+                  <span class="product-price">₹${p.price.toLocaleString()}</span>
+                  <button class="product-btn-add" onclick="Catalog.handleQuickAdd('${p.id}', event)">Add To Cart</button>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.error('Error loading featured products:', err);
+      }
+    }
+
+    // AI Skin Analysis Trigger Handler
+    async function runSkinAnalysis() {
+      const skinType = document.getElementById('skin-type-input').value;
+      const scannerLine = document.getElementById('scanner-line');
+      const scannerOverlay = document.getElementById('scanner-overlay');
+      const resultsBox = document.getElementById('analysis-results');
+
+      if (!scannerLine || !scannerOverlay || !resultsBox) return;
+
+      // Reset
+      resultsBox.style.display = 'none';
+      scannerLine.style.display = 'block';
+      scannerOverlay.style.display = 'block';
+
+      // Simulate Scanning for 3 seconds
+      await new Promise(resolve => setTimeout(resolve, 3000));
+
+      scannerLine.style.display = 'none';
+      scannerOverlay.style.display = 'none';
+
+      // Call API
+      try {
+        const data = await API.analyzeSkin(skinType);
+        
+        // Display values
+        document.getElementById('score-hydration').textContent = `${data.diagnostics.Hydration}%`;
+        document.getElementById('score-oil').textContent = `${data.diagnostics.OilControl}%`;
+        document.getElementById('score-clarity').textContent = `${data.diagnostics.SkinClarity}%`;
+        document.getElementById('score-firmness').textContent = `${data.diagnostics.Firmness}%`;
+
+        // Fill bars
+        document.getElementById('bar-hydration').style.width = `${data.diagnostics.Hydration}%`;
+        document.getElementById('bar-oil').style.width = `${data.diagnostics.OilControl}%`;
+        document.getElementById('bar-clarity').style.width = `${data.diagnostics.SkinClarity}%`;
+        document.getElementById('bar-firmness').style.width = `${data.diagnostics.Firmness}%`;
+
+        // Summary
+        document.getElementById('analysis-text-summary').textContent = data.summary;
+
+        // Recommendations
+        const recomGrid = document.getElementById('ai-recom-grid');
+        if (recomGrid) {
+          recomGrid.innerHTML = data.recommendations.map(r => `
+            <div class="product-card" onclick="Catalog.openDetail('${r.id}', event)" style="padding: 1rem; border-radius: 8px;">
+              <div class="product-img-wrap" style="height: 120px;">
+                <img src="${r.image}" alt="${r.name}">
+              </div>
+              <h5 style="font-family: var(--font-serif); font-size: 0.95rem; margin: 0.5rem 0 0.25rem;">${r.name}</h5>
+              <span style="font-size: 0.8rem; color: var(--color-gold); font-weight: 600;">₹${r.price.toLocaleString()}</span>
+            </div>
+          `).join('');
+        }
+
+        resultsBox.style.display = 'block';
+        showToast('Molecular Diagnostics Complete.');
+      } catch (err) {
+        console.error(err);
+        showToast('Error during diagnostics analysis.', 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFeaturedProducts();
+    });
+  </script>
+</body>
+</html>

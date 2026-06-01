@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - AuraGlow Lab Science</title>
+  <meta name="description" content="AuraGlow Lab Administrator panel to manage products, orders, and sales reports.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Premium Header -->
+  <header>
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div>
+          AuraGlow
+          <span class="logo-sub">Lab Science</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="admin.html" class="active">Dashboard</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="cart-toggle-btn" class="nav-icon" aria-label="Shopping Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Dashboard Section -->
+  <section class="admin-layout">
+    <div class="container">
+      <div class="admin-header-row">
+        <div>
+          <span class="logo-sub">Administration Panel</span>
+          <h1 style="font-family: var(--font-serif); font-size: 2.5rem; font-weight: 600;">Control & Operations</h1>
+        </div>
+        <div>
+          <button class="btn btn-secondary" onclick="Admin.fetchData()">Refresh Database</button>
+        </div>
+      </div>
+
+      <!-- Overview Metrics Grid -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-lbl">Gross Revenue</div>
+          <div class="stat-val" id="metric-sales">₹0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Total Orders</div>
+          <div class="stat-val" id="metric-orders">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Active Processing</div>
+          <div class="stat-val" id="metric-pending" style="color: var(--color-gold);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Avg. Ticket Value</div>
+          <div class="stat-val" id="metric-avg-value">₹0</div>
+        </div>
+      </div>
+
+      <!-- Tab Selectors -->
+      <ul class="admin-tabs">
+        <li class="admin-tab active" data-admin-tab="orders">Manage Customer Orders</li>
+        <li class="admin-tab" data-admin-tab="products">Clinical Inventory</li>
+        <li class="admin-tab" data-admin-tab="add-product">Formulate New Product</li>
+      </ul>
+
+      <!-- Pane 1: Orders Management -->
+      <div class="admin-pane active" id="admin-pane-orders">
+        <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1.5rem;">Purchase Ledger</h3>
+        <div style="overflow-x: auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Timestamp</th>
+                <th>Client Info</th>
+                <th>Purchased Formulas</th>
+                <th>Total Value</th>
+                <th>Delivery Status</th>
+                <th>Payment Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody">
+              <!-- Rendered via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 2: Products Listing -->
+      <div class="admin-pane" id="admin-pane-products">
+        <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1.5rem;">Clinical Skincare Catalog</h3>
+        <div style="overflow-x: auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Preview</th>
+                <th>Formula Name</th>
+                <th>Category</th>
+                <th>Price Unit</th>
+                <th>Active Composition</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody">
+              <!-- Rendered via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pane 3: Add Product Form -->
+      <div class="admin-pane" id="admin-pane-add-product">
+        <div class="admin-form-box">
+          <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 1.5rem; text-align: center; border-bottom: 1px solid var(--color-border); padding-bottom: 1rem;">
+            Clinical Formula Definition
+          </h3>
+          <form id="admin-product-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="form-group">
+              <label for="prod-name">Formula Name</label>
+              <input type="text" id="prod-name" class="form-input" placeholder="e.g. Ceramide Barrier Rescue Gel" required>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+              <div class="form-group">
+                <label for="prod-category">Product Category</label>
+                <select id="prod-category" class="form-input" style="background-color: #FFFFFF;" required>
+                  <option value="Skin Care">Skin Care</option>
+                  <option value="Hair Care">Hair Care</option>
+                  <option value="Face Serums">Face Serums</option>
+                  <option value="Face Wash">Face Wash</option>
+                  <option value="Sunscreen">Sunscreen</option>
+                  <option value="Anti Acne Products">Anti Acne Products</option>
+                  <option value="Night Creams">Night Creams</option>
+                  <option value="Herbal Beauty Products">Herbal Beauty Products</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prod-price">Retail Price (INR)</label>
+                <input type="number" id="prod-price" class="form-input" placeholder="e.g. 999" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-formula">Active Scientific Formula Composition</label>
+              <input type="text" id="prod-formula" class="form-input" placeholder="e.g. 10% Niacinamide + 1% Zinc PCA" required>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-image">Product Image Asset URL</label>
+              <select id="prod-image" class="form-input" style="background-color: #FFFFFF;">
+                <option value="assets/images/face_serum.png">Face Serum (Flask Dropper)</option>
+                <option value="assets/images/skin_care.png">Skin Care (Cream Jar)</option>
+                <option value="assets/images/sunscreen.png">Sunscreen (Fluid Tube)</option>
+                <option value="assets/images/hair_care.png">Hair Care (Amber Dropper)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-ingredients">Full Ingredients Composition Listing</label>
+              <textarea id="prod-ingredients" class="form-input" rows="3" placeholder="Aqua, Glycerin, Propylene Glycol..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-benefits">Proven Clinical Benefits (one per line)</label>
+              <textarea id="prod-benefits" class="form-input" rows="3" placeholder="Restores protective outer lipids&#10;Decreases trans-epidermal water loss" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="prod-usage">Directions & Usage Instruction Protocol</label>
+              <textarea id="prod-usage" class="form-input" rows="3" placeholder="Apply to clean, damp skin after toning morning and night..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-primary" style="padding: 1rem;">
+              Deploy Product to Catalog
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide Out Mini Cart Drawer -->
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Shopping Bag</h3>
+      <button class="cart-drawer-close" id="cart-drawer-close-btn">&times;</button>
+    </div>
+    <div class="cart-drawer-items">
+      <!-- Items populated by JavaScript -->
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-summary-row">
+        <span>Cart Subtotal</span>
+        <span class="cart-summary-total">₹0</span>
+      </div>
+      <div class="cart-drawer-actions">
+        <a href="checkout.html" class="btn btn-primary btn-gold">Checkout Now</a>
+        <button class="btn btn-secondary" onclick="Cart.closeDrawer()">Keep Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Modal Overlay -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-content">
+      <button class="modal-close">&times;</button>
+      <div id="modal-details-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4 style="color:#ffffff">AuraGlow Lab</h4>
+        <p>Advanced scientific skincare engineered in clinical laboratories. We merge molecular science with luxury beauty to restore cellular glow.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">Fb</a>
+          <a href="#" class="social-link">Ig</a>
+          <a href="#" class="social-link">Tw</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Skincare Ranges</h4>
+        <ul>
+          <li><a href="catalog.html">Face Serums</a></li>
+          <li><a href="catalog.html">Skin Creams</a></li>
+          <li><a href="catalog.html">Sun Protection</a></li>
+          <li><a href="catalog.html">Herbal Clinicals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Trust & Info</h4>
+        <ul>
+          <li><a href="about.html">About Our Lab</a></li>
+          <li><a href="#">Clinical Trials</a></li>
+          <li><a href="#">Ingredients Database</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Clinical Support</h4>
+        <p>Have questions about your skincare routine? Speak to our laboratory advisors via WhatsApp.</p>
+        <a href="https://wa.me/919999999999" target="_blank" class="btn btn-outline-gold" style="border-color:#C5A059; color:#C5A059; width: 100%; display: flex; gap: 0.5rem; justify-content: center;">
+          WhatsApp Integration
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 AuraGlow Lab Science Ltd. All rights reserved.</p>
+      <p>Designed with premium aesthetics for scientific skincare.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
